@@ -95,10 +95,12 @@ lib/phoenix_kit_manufacturing/
 - **URL paths** use hyphens/slashes, never underscores; tab IDs are atoms.
 - **`enabled?/0`** rescues *and* `catch :exit`s, returning `false` — the DB
   may be unavailable.
-- **Activity logging** is fire-and-forget: guarded by
-  `Code.ensure_loaded?(PhoenixKit.Activity)`, rescues `Postgrex.Error`
-  (`:undefined_table`) so a host that hasn't run core's activity migration
-  never crashes. Changeset-error metadata records field *names* only (no PII).
+- **Activity logging** is fire-and-forget: `PhoenixKit.Activity.log/1` is
+  called directly (the 3.5.0 core floor guarantees the module — no
+  `Code.ensure_loaded?` guard), and both core's `log/1` and this module's
+  `maybe_log_activity/5` rescue internally, so a host that hasn't run core's
+  activity migration never crashes. Changeset-error metadata records field
+  *names* only (no PII).
 - **LiveViews** wrap context reads in `rescue` and carry a defensive
   `handle_info/2` catch-all logging at `:debug`, so a not-yet-migrated host
   degrades instead of 500-ing.
@@ -218,8 +220,9 @@ host's JS and never renders.
   it through a feature-detecting helper (`Code.ensure_loaded?/1` +
   `function_exported?/3` + `apply/3`, answering `nil` on an older core;
   reference: `PhoenixKitComments.Web.CSP`). Never raise the core floor for it.
-- `test/csp_inline_tags_test.exs` enforces it. Inline `style="…"` attributes
-  are not covered yet.
+- `test/csp_inline_tags_test.exs` enforces it, including inline `style`
+  attributes (`style="…"` and `style={…}`), which `style-src` without
+  `'unsafe-inline'` blocks like an inline tag.
 
 ## Versioning & Releases
 

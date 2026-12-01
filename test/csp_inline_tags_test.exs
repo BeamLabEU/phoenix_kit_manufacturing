@@ -78,6 +78,35 @@ defmodule PhoenixKitManufacturing.CSPInlineTagsTest do
     refute ~s(only = "x") =~ @handler
   end
 
+  # A `style` attribute — static (`style="…"`) or dynamic (`style={…}`, which
+  # renders the same attribute) — is an inline style, blocked by `style-src`
+  # without 'unsafe-inline' the same way an inline tag is. The scan runs over
+  # markup source (docs and comments blanked), so a plain Elixir variable named
+  # `style` assigned a string would also be flagged — rename the variable.
+  @style_attr ~r/\sstyle\s*=\s*["'{]/
+
+  test "no markup in lib/ carries an inline style attribute" do
+    offenders =
+      for path <- Path.wildcard("lib/**/*.{ex,heex}"),
+          {line, number} <-
+            path |> File.read!() |> markup_source() |> String.split("\n") |> Enum.with_index(1),
+          line =~ @style_attr,
+          do: "#{path}:#{number}"
+
+    assert offenders == [],
+           "inline style attributes (blocked by `style-src` without 'unsafe-inline', " <>
+             "like an inline tag):\n" <> Enum.join(offenders, "\n")
+  end
+
+  test "the style-attribute pattern matches what it is meant to" do
+    assert ~s(<div style="color:red">) =~ @style_attr
+    assert ~s(<div style={@css}>) =~ @style_attr
+    assert ~s(<div style = 'color:red'>) =~ @style_attr
+    refute ~s(<div class="x">) =~ @style_attr
+    refute ~s(<div data-style="x">) =~ @style_attr
+    refute ~s(<div phx-style="x">) =~ @style_attr
+  end
+
   test "the bundle builds no markup with an inline event handler" do
     offenders =
       for {path, line, number} <- bundle_lines(),

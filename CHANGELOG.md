@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+### Changed
+
+- **Core pin raised to `>= 3.5.0 and < 4.0.0`** (the ecosystem-wide minimum core). The `Code.ensure_loaded?/apply` feature detection that only existed for older cores is dropped: calls go to core directly, and the `media_reorganizer/0` callback now carries `@impl PhoenixKit.Module`.
+- Updated dependencies, including `db_connection` 2.10.3 (security advisory EEF-CVE-2026-133555) (#17).
+
+### Added
+
+- `test/csp_inline_tags_test.exs` — a lint test that keeps the module free of inline `<script>`/`<style>` tags without a nonce, inline event handlers, `javascript:` URLs, and inline `style` attributes. See AGENTS.md, "Content-Security-Policy".
+
 ## 0.5.0 - 2026-10-27
 
 ### Changed
