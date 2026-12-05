@@ -104,11 +104,11 @@ repo_available =
     try do
       {:ok, _pid} = started
 
-      # Build the schema by running core's versioned migrations — core V144
-      # still creates `phoenix_kit_machines` and the rest of this module's
-      # runtime tables on every install (see CLAUDE.md's "Database &
-      # migrations" section). `ensure_current/2`'s DDL is `IF NOT
-      # EXISTS`-idempotent, so a re-run against an already-migrated
+      # Build core's schema by running its versioned migrations. Core 3.x no
+      # longer creates this module's tables (its V144 only moves its version
+      # marker); this module's own chain builds them below (see AGENTS.md's
+      # "Database & migrations" section). `ensure_current/2`'s DDL is `IF
+      # NOT EXISTS`-idempotent, so a re-run against an already-migrated
       # database (a `mix test` rerun against a not-`test.reset`'d database)
       # no-ops cleanly.
       PhoenixKit.Migration.ensure_current(PhoenixKitManufacturing.Test.Repo, log: false)
@@ -124,11 +124,10 @@ repo_available =
         PhoenixKitManufacturing.Test.Repo.query!(stmt)
       end
 
-      # Stamp this module's own `pkm_schema:1` marker on top of core's
-      # tables, matching what a real host running `mix phoenix_kit.update`
-      # ends up with — `PhoenixKitManufacturing.Migrations.up_statements/2`
-      # is otherwise never exercised as a migration-context call before the
-      # suite's own migrations_data_safety_test.exs runs it for real.
+      # This module's own chain: creates the 3 `phoenix_kit_machine*` tables
+      # and stamps the `pkm_schema:1` marker, matching what a real host
+      # running `mix phoenix_kit.update` ends up with. Every statement is
+      # guarded, so a rerun against an already-built database no-ops.
       PhoenixKitManufacturing.Migrations.up_statements()
       |> Enum.each(&Ecto.Adapters.SQL.query!(PhoenixKitManufacturing.Test.Repo, &1, []))
 

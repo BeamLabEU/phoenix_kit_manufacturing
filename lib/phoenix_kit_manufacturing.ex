@@ -11,11 +11,12 @@ defmodule PhoenixKitManufacturing do
   integration are planned in later milestones (see
   `dev_docs/DEVELOPMENT_PLAN.md`).
 
-  PhoenixKit core (V144) still creates the `phoenix_kit_machines` /
-  `phoenix_kit_machine_type_assignments` / `phoenix_kit_machine_operations`
-  tables on every existing/fresh install; this module's own
-  `PhoenixKitManufacturing.Migrations` chain now owns their *future* shape
-  — see `migration_module/0` and that module's moduledoc.
+  The `phoenix_kit_machines` / `phoenix_kit_machine_type_assignments` /
+  `phoenix_kit_machine_operations` tables belong to this module's own
+  `PhoenixKitManufacturing.Migrations` chain: core 3.x no longer creates
+  them (its V144 only moves its version marker), so the chain's V1 builds
+  them on a fresh install and adopts them, unchanged, on an install that
+  core 2.x built — see `migration_module/0` and that module's moduledoc.
   """
 
   use PhoenixKit.Module

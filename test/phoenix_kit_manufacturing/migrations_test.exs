@@ -5,11 +5,12 @@ defmodule PhoenixKitManufacturing.MigrationsTest do
 
   @moduledoc """
   Pins the ownership design for `phoenix_kit_manufacturing`: this package
-  owns all 3 `phoenix_kit_machine*` tables' FUTURE shape through its module
-  migration chain, while core's V144 baseline still creates every table on
-  every install, and the chain's V1 merely ADOPTS that shape (stamps the
-  `pkm_schema:` marker on the anchor table, `phoenix_kit_machines`, changes
-  no shape at all — see `PhoenixKitManufacturing.Migrations`' moduledoc).
+  owns all 3 `phoenix_kit_machine*` tables through its module migration
+  chain. Core 3.x no longer creates them, so the chain's V1 builds them on a
+  fresh install; on an install core 2.x's V144 built, V1 merely ADOPTS that
+  shape (stamps the `pkm_schema:` marker on the anchor table,
+  `phoenix_kit_machines`, changes no shape at all — see
+  `PhoenixKitManufacturing.Migrations`' moduledoc).
 
   Every test here is a pure data/string assertion over
   `up_statements/2`/`down_statements/2`/`up/1`/`down/1`-as-source-text and
@@ -219,7 +220,7 @@ defmodule PhoenixKitManufacturing.MigrationsTest do
     end
 
     test "every up statement is guarded (IF NOT EXISTS / DO-block idempotence)" do
-      # V1 runs on installs where core's V144 already created everything, so
+      # V1 runs on installs where core 2.x's V144 already created everything, so
       # every statement must be a no-op against an object that is already
       # there. One exemption: the marker COMMENT — not a guarded operation,
       # it's the thing being stamped.

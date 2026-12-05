@@ -62,12 +62,12 @@ before. Implemented via `pk_dep/3` in `mix.exs` — never hand-edit a
    compile time from each tab's `live_view:` field.
 4. Enable state is the `manufacturing_enabled` boolean setting
    (`PhoenixKit.Settings`); permissions come from `permission_metadata/0`.
-5. Core (V144) still creates `phoenix_kit_machines`,
-   `phoenix_kit_machine_type_assignments`, and `phoenix_kit_machine_operations`
-   on every existing/fresh install; this module's own
-   `PhoenixKitManufacturing.Migrations` chain owns their *future* shape and
-   stamps a `pkm_schema:<N>` marker on `phoenix_kit_machines` — see
-   "Database & migrations" below.
+5. This module's own `PhoenixKitManufacturing.Migrations` chain owns
+   `phoenix_kit_machines`, `phoenix_kit_machine_type_assignments`, and
+   `phoenix_kit_machine_operations`: core 3.x no longer creates them, so the
+   chain builds them on a fresh install, adopts them on an install core 2.x
+   built, and stamps a `pkm_schema:<N>` marker on `phoenix_kit_machines` —
+   see "Database & migrations" below.
 
 ### File layout
 
@@ -122,17 +122,21 @@ lib/phoenix_kit_manufacturing/
 
 ### Database & migrations
 
-Core's `V144` (parent [phoenix_kit](https://github.com/BeamLabEU/phoenix_kit)
-project) still **creates** all 3 runtime tables (`phoenix_kit_machines`,
-`phoenix_kit_machine_type_assignments`, `phoenix_kit_machine_operations`) on
-every existing/fresh install. This module now owns their **future shape**
-through its own versioned chain, `PhoenixKitManufacturing.Migrations`
-(`migration_module/0`), which `mix phoenix_kit.update` discovers and drives
-the same way it drives core's own chain. V1 is a pure **adoption** (Phase
-0): it changes nothing except stamping a `pkm_schema:1` marker (a
-`COMMENT ON TABLE`) on the anchor table, `phoenix_kit_machines` — every
-`CREATE TABLE`/pkey/index/FK statement is `IF NOT EXISTS`/DO-guarded, so on
-every existing install it is a no-op against tables V144 already built.
+The 3 runtime tables (`phoenix_kit_machines`,
+`phoenix_kit_machine_type_assignments`, `phoenix_kit_machine_operations`)
+belong to this module's own versioned chain,
+`PhoenixKitManufacturing.Migrations` (`migration_module/0`), which
+`mix phoenix_kit.update` discovers and drives the same way it drives core's
+own chain. Core 2.x built them in its `V144` (parent
+[phoenix_kit](https://github.com/BeamLabEU/phoenix_kit) project); since core
+3.0, which this module's `>= 3.5.0` floor requires, `V144` only moves core's
+version marker and core never touches a module's table
+(`PhoenixKit.Migrations.ModuleOwnedTables`). So V1 does two jobs: on a fresh
+install it **creates** all 3 tables in full, and on an install core 2.x
+built it is a pure **adoption** (Phase 0) that changes nothing except
+stamping a `pkm_schema:1` marker (a `COMMENT ON TABLE`) on the anchor table,
+`phoenix_kit_machines` — every `CREATE TABLE`/pkey/index/FK statement is
+`IF NOT EXISTS`/DO-guarded, so there it is a no-op.
 `down/1` never drops any of the 3 tables, for any target — see
 `PhoenixKitManufacturing.Migrations`' moduledoc for the full ownership
 writeup, including why `machine_type_uuid`/`operation_uuid` deliberately
@@ -140,11 +144,11 @@ get no FK (soft references into the separate `phoenix_kit_entities`
 package).
 
 Phase 1 (a future shape change) needs a core-side `ExpectedSchema` manifest
-update first, or `mix phoenix_kit.repair` silently reverts it. Phase 2 (a
-future core baseline squash that drops these tables from core) is already
-covered: V1 alone can build the complete 22-column `phoenix_kit_machines`
-shape (plus the 2 join tables) from nothing, so a fresh install still gets
-a working schema even without V144.
+update first, or `mix phoenix_kit.repair` silently reverts it, plus a
+regenerated module manifest (`PhoenixKitManufacturing.ExpectedSchema`, see
+its header). Phase 2 (core no longer creating these tables) has happened
+with core 3.0: V1 alone builds the complete 22-column `phoenix_kit_machines`
+shape (plus the 2 join tables) from nothing.
 
 For the full column/index list and the upgrade-path note for hosts running
 the previously-published `0.2.0` (module-owned schema V1), see V144's
@@ -162,10 +166,11 @@ get-or-create against `phoenix_kit_entities`, retried at the top of every
 reload until all three are confirmed present (see that module's own
 moduledoc for the mechanics).
 
-The test suite builds its schema by running core's versioned migrations
-directly via `PhoenixKit.Migration.ensure_current/2` in
-`test/test_helper.exs` — no module-owned DDL. V144 ships in phoenix_kit
-≥ 1.7.190 on Hex, so the plain pins are sufficient:
+The test suite builds its schema in `test/test_helper.exs`: core's
+versioned migrations via `PhoenixKit.Migration.ensure_current/2`, then the
+chains of the sibling modules it depends on (comments, entities, locations),
+then this module's own `PhoenixKitManufacturing.Migrations.up_statements/2`,
+which creates the 3 machine tables. The plain Hex pins are sufficient:
 
 ```bash
 mix test
@@ -186,10 +191,11 @@ Two-level suite (see `test/test_helper.exs`):
   run — no DB needed.
 - **Integration** tests are tagged `:integration` (via `DataCase` /
   `LiveCase`) and auto-excluded when PostgreSQL is unavailable. The helper
-  applies core migrations via `PhoenixKit.Migration.ensure_current/2` (which
-  still creates all 3 machine tables — see "Database & migrations" above),
-  then applies `PhoenixKitManufacturing.Migrations.up_statements/2` directly
-  to stamp the `pkm_schema:1` marker, then uses `Ecto.Adapters.SQL.Sandbox`.
+  applies core migrations via `PhoenixKit.Migration.ensure_current/2` and
+  the sibling modules' chains, then applies
+  `PhoenixKitManufacturing.Migrations.up_statements/2` directly — which
+  creates the 3 machine tables and stamps the `pkm_schema:1` marker (see
+  "Database & migrations" above) — then uses `Ecto.Adapters.SQL.Sandbox`.
 
 Test connections accept `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, and
 `PGDATABASE`. A blank `PGDATABASE` uses `phoenix_kit_manufacturing_test`;

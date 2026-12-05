@@ -14,13 +14,16 @@ defmodule PhoenixKitManufacturing.Migrations do
 
   ## Ownership situation — read before touching
 
-  All 3 `phoenix_kit_machine*` tables are core's baseline: `V144`
-  consolidated them (they used to be created by this module's own,
-  since-deleted `migration_module/0` — see `git show
+  All 3 `phoenix_kit_machine*` tables were core's baseline through core
+  2.x: `V144` consolidated them (they used to be created by this module's
+  own, since-deleted `migration_module/0` — see `git show
   c8d0269^:lib/phoenix_kit_manufacturing/migrations/machines.ex`) into
-  their current, final shape. On every existing install all 3 already have
-  their full current shape before this chain ever executes — this is an
-  ADOPTION, not a create. Varchar widths are never restated as a second
+  their current, final shape. Since core 3.0 core no longer creates them
+  (its `V144` only moves core's version marker; see
+  `PhoenixKit.Migrations.ModuleOwnedTables`), so this chain is their only
+  creator: on a fresh install V1 CREATES them, and on an install core 2.x
+  built — where all 3 already have their full current shape before this
+  chain ever executes — V1 is an ADOPTION, not a create. Varchar widths are never restated as a second
   number: `PhoenixKitManufacturing.Schemas.Machine.column_widths/0` is the
   single shape authority this chain's DDL interpolates (the join tables
   `MachineTypeAssignment`/`MachineOperation` have no varchar column of
@@ -109,17 +112,16 @@ defmodule PhoenixKitManufacturing.Migrations do
   Skipping step 1 means `mix phoenix_kit.repair` restores the old shape
   after every run, silently undoing the new version.
 
-  ### Phase 2 — creation leaves core's baseline at the next squash cycle
+  ### Phase 2 — creation has left core (core 3.0)
 
-  When core cuts its next baseline, module-owned tables are simply not
-  included: fresh installs from then on get all 3 `phoenix_kit_machine*`
-  tables from THIS chain's V1 — which is why V1's `up/1` ensures the
-  `uuid_generate_v7()` function (and its `pgcrypto` extension) exist rather
-  than assuming core's chain already provided them, and why the `CREATE
-  TABLE` statements must already be the full, correct definition on their
-  own, not merely a shape-matching no-op for an already-existing table.
-  Existing installs are untouched — a baseline squash only affects fresh
-  installs and below-floor bridging.
+  Core 3.0 removed the module-table DDL from its chain: fresh installs get
+  all 3 `phoenix_kit_machine*` tables from THIS chain's V1 — which is why
+  V1's `up/1` ensures the `uuid_generate_v7()` function (and its `pgcrypto`
+  extension) exist rather than assuming core's chain already provided
+  them, and why the `CREATE TABLE` statements must already be the full,
+  correct definition on their own, not merely a shape-matching no-op for an
+  already-existing table. Existing installs are untouched: their tables
+  stay as core 2.x built them, and V1 only stamps the marker.
 
   ## What must NEVER happen
 
