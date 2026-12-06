@@ -8,7 +8,7 @@ All notable changes to this project will be documented in this file.
 
 - **Core pin raised to `>= 3.5.0 and < 4.0.0`** (the ecosystem-wide minimum core). A host on an older core has to upgrade core before it takes this release. The `Code.ensure_loaded?/apply` feature detection that only existed for older cores is dropped: calls go to core directly, the `media_reorganizer/0` callback now carries `@impl PhoenixKit.Module`, and `MediaReorganizer` declares `@behaviour PhoenixKit.Modules.Storage.Reorganizer.Source`.
 - Docs (moduledocs, AGENTS.md, test comments) now say who creates the 3 `phoenix_kit_machine*` tables: this module's own migration chain. Core 3.x no longer creates them; its V144 only moves core's version marker. The chain's V1 builds them on a fresh install and adopts them, unchanged, on an install that core 2.x built. No migration.
-- Updated dependencies, including `db_connection` 2.10.3 (security advisory EEF-CVE-2026-133555) (#17), `gettext` 1.1.0, `mdex` 0.15.1 and `yaml_elixir` 2.13.0.
+- Updated dependencies, including `db_connection` 2.10.3 (security advisory EEF-CVE-2026-133555) (#17), `phoenix_kit` 3.11.0, `gettext` 1.1.0, `mdex` 0.15.1 and `yaml_elixir` 2.13.0. The `phoenix_kit` requirement stays `>= 3.5.0 and < 4.0.0`.
 
 ### Added
 
