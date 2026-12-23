@@ -96,7 +96,7 @@ lib/phoenix_kit_manufacturing/
 - **`enabled?/0`** rescues *and* `catch :exit`s, returning `false` — the DB
   may be unavailable.
 - **Activity logging** is fire-and-forget: `PhoenixKit.Activity.log/1` is
-  called directly (the 3.5.0 core floor guarantees the module — no
+  called directly (the 3.13.0 core floor guarantees the module — no
   `Code.ensure_loaded?` guard), and both core's `log/1` and this module's
   `maybe_log_activity/5` rescue internally, so a host that hasn't run core's
   activity migration never crashes. Changeset-error metadata records field
@@ -129,7 +129,7 @@ belong to this module's own versioned chain,
 `mix phoenix_kit.update` discovers and drives the same way it drives core's
 own chain. Core 2.x built them in its `V144` (parent
 [phoenix_kit](https://github.com/BeamLabEU/phoenix_kit) project); since core
-3.0, which this module's `>= 3.5.0` floor requires, `V144` only moves core's
+3.0, which this module's `>= 3.13.0` floor requires, `V144` only moves core's
 version marker and core never touches a module's table
 (`PhoenixKit.Migrations.ModuleOwnedTables`). So V1 does two jobs: on a fresh
 install it **creates** all 3 tables in full, and on an install core 2.x

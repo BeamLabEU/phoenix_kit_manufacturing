@@ -79,13 +79,13 @@ defmodule PhoenixKitManufacturing.MixProject do
       # API this module compiles or calls against — a lower resolution in a
       # consumer's build is a missing module, not a degraded feature.
       #
-      # phoenix_kit: floor 3.5.0, the ecosystem-wide minimum core; it carries
+      # phoenix_kit: floor 3.13.0, the ecosystem-wide minimum core; it carries
       # everything this module compiles against (`PhoenixKitWeb.Live.UrlState`,
       # `DecimalInput`, `Number.parse_decimal/2`, `Storage.Reorganizer`, the
       # `file_references/0` and `expected_schema/0` callbacks). Compound form,
       # so the ceiling stays open through every core 3.x (see
       # test/core_pin_conformance_test.exs).
-      pk_dep(:phoenix_kit, ">= 3.5.0 and < 4.0.0"),
+      pk_dep(:phoenix_kit, ">= 3.13.0 and < 4.0.0"),
       # phoenix_kit_comments: 0.2.8 ships `subscribe/2`/`unsubscribe/2` and
       # the list form of `count_comments/3` (`Manufacturing.Comments`);
       # 0.2.6 shipped `PhoenixKitComments.Embed`, which `Web.MachineFormLive`
