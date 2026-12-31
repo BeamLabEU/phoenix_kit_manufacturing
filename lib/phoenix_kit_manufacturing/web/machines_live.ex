@@ -654,6 +654,7 @@ defmodule PhoenixKitManufacturing.Web.MachinesLive do
                     id="machines-search"
                     value={@search}
                     placeholder={gettext("Search...")}
+                    clearable
                     class="w-full sm:w-64"
                   />
 

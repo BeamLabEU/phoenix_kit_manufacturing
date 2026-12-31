@@ -20,7 +20,7 @@ msgstr "Coming soon"
 #: lib/phoenix_kit_manufacturing/web/dashboard_live.ex:81
 #: lib/phoenix_kit_manufacturing/web/machines_live.ex:133
 #: lib/phoenix_kit_manufacturing/web/machines_live.ex:272
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:871
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:872
 #, elixir-autogen, elixir-format
 msgid "Machines"
 msgstr "Machines"
@@ -36,14 +36,14 @@ msgstr "Manufacturing"
 msgid "Production Orders"
 msgstr "Production Orders"
 
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:783
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:784
 #, elixir-autogen, elixir-format
 msgid "Actions"
 msgstr "Actions"
 
 #: lib/phoenix_kit_manufacturing/column_config/machines.ex:184
 #: lib/phoenix_kit_manufacturing/web/machine_form_live.ex:606
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:1139
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:1140
 #, elixir-autogen, elixir-format
 msgid "Active"
 msgstr "Active"
@@ -58,7 +58,7 @@ msgstr "Add a machine to the reference book."
 msgid "An unexpected error occurred."
 msgstr "An unexpected error occurred."
 
-#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:186
+#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:202
 #: lib/phoenix_kit_manufacturing/web/components/files_card.ex:165
 #: lib/phoenix_kit_manufacturing/web/machine_form_live.ex:948
 #: lib/phoenix_kit_manufacturing/web/machine_type_template_live.ex:393
@@ -99,19 +99,19 @@ msgstr "Dashboard"
 
 #: lib/phoenix_kit_manufacturing/column_config/machines.ex:188
 #: lib/phoenix_kit_manufacturing/web/machine_form_live.ex:610
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:1143
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:1144
 #, elixir-autogen, elixir-format
 msgid "Decommissioned"
 msgstr "Decommissioned"
 
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:759
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:821
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:848
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:760
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:822
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:849
 #, elixir-autogen, elixir-format
 msgid "Delete"
 msgstr "Delete"
 
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:845
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:846
 #, elixir-autogen, elixir-format
 msgid "Delete Machine"
 msgstr "Delete Machine"
@@ -121,8 +121,8 @@ msgstr "Delete Machine"
 msgid "Description"
 msgstr "Description"
 
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:751
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:813
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:752
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:814
 #, elixir-autogen, elixir-format
 msgid "Edit"
 msgstr "Edit"
@@ -191,7 +191,7 @@ msgstr "Machine updated."
 
 #: lib/phoenix_kit_manufacturing/column_config/machines.ex:185
 #: lib/phoenix_kit_manufacturing/web/machine_form_live.ex:607
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:1140
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:1141
 #, elixir-autogen, elixir-format
 msgid "Maintenance"
 msgstr "Maintenance"
@@ -214,12 +214,12 @@ msgid "Name"
 msgstr "Name"
 
 #: lib/phoenix_kit_manufacturing/web/machine_form_live.ex:323
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:694
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:695
 #, elixir-autogen, elixir-format
 msgid "New Machine"
 msgstr "New Machine"
 
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:794
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:795
 #, elixir-autogen, elixir-format
 msgid "No machines yet."
 msgstr "No machines yet."
@@ -262,14 +262,14 @@ msgstr "Serial number"
 msgid "Status"
 msgstr "Status"
 
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:847
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:848
 #, elixir-autogen, elixir-format
 msgid "This will permanently delete this machine. This cannot be undone."
 msgstr "This will permanently delete this machine. This cannot be undone."
 
 #: lib/phoenix_kit_manufacturing/column_config/machines.ex:88
 #: lib/phoenix_kit_manufacturing/web/dashboard_live.ex:71
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:874
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:875
 #, elixir-autogen, elixir-format
 msgid "Types"
 msgstr "Types"
@@ -294,27 +294,27 @@ msgstr "Workshop / room / warehouse"
 msgid "e.g., CNC Mill #3"
 msgstr "e.g., CNC Mill #3"
 
-#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:172
+#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:187
 #, elixir-autogen, elixir-format
 msgid "All columns selected"
 msgstr ""
 
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:933
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:934
 #, elixir-autogen, elixir-format
 msgid "Any"
 msgstr ""
 
-#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:180
+#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:196
 #, elixir-autogen, elixir-format
 msgid "Apply"
 msgstr ""
 
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:716
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:717
 #, elixir-autogen, elixir-format
 msgid "Ascending"
 msgstr ""
 
-#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:144
+#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:159
 #, elixir-autogen, elixir-format
 msgid "Available"
 msgstr ""
@@ -335,12 +335,12 @@ msgstr ""
 msgid "Change"
 msgstr ""
 
-#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:147
+#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:162
 #, elixir-autogen, elixir-format
 msgid "Click to add"
 msgstr ""
 
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:734
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:735
 #, elixir-autogen, elixir-format
 msgid "Columns"
 msgstr ""
@@ -357,48 +357,48 @@ msgstr ""
 msgid "Commissioned on"
 msgstr "Commissioned on"
 
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:911
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:912
 #, elixir-autogen, elixir-format
 msgid "Contains..."
 msgstr ""
 
-#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:60
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:731
+#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:75
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:732
 #, elixir-autogen, elixir-format
 msgid "Customize columns"
 msgstr ""
 
-#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:183
+#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:199
 #, elixir-autogen, elixir-format
 msgid "Defaults"
 msgstr ""
 
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:888
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:889
 #, elixir-autogen, elixir-format
 msgid "Defect Reasons"
 msgstr "Defect Reasons"
 
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:717
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:718
 #, elixir-autogen, elixir-format
 msgid "Descending"
 msgstr ""
 
-#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:113
+#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:128
 #, elixir-autogen, elixir-format
 msgid "Disable filter"
 msgstr ""
 
-#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:62
+#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:77
 #, elixir-autogen, elixir-format
 msgid "Drag selected columns to reorder, click an available column to add it. Toggle the funnel icon on a column to enable per-column filtering."
 msgstr ""
 
-#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:78
+#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:93
 #, elixir-autogen, elixir-format
 msgid "Drag to reorder"
 msgstr ""
 
-#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:114
+#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:129
 #, elixir-autogen, elixir-format
 msgid "Enable filter"
 msgstr ""
@@ -439,12 +439,12 @@ msgstr "Maintenance interval (days)"
 msgid "Manufacture year"
 msgstr "Manufacture year"
 
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:969
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:970
 #, elixir-autogen, elixir-format
 msgid "Max"
 msgstr ""
 
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:959
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:960
 #, elixir-autogen, elixir-format
 msgid "Min"
 msgstr ""
@@ -457,7 +457,7 @@ msgstr ""
 
 #: lib/phoenix_kit_manufacturing/column_config/machines.ex:187
 #: lib/phoenix_kit_manufacturing/web/machine_form_live.ex:609
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:1142
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:1143
 #, elixir-autogen, elixir-format
 msgid "Mothballed"
 msgstr ""
@@ -468,7 +468,7 @@ msgstr ""
 msgid "Next maintenance due"
 msgstr ""
 
-#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:137
+#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:152
 #, elixir-autogen, elixir-format
 msgid "No columns selected"
 msgstr ""
@@ -485,12 +485,12 @@ msgstr ""
 
 #: lib/phoenix_kit_manufacturing/web/machine_form_live.ex:718
 #: lib/phoenix_kit_manufacturing/web/machine_form_live.ex:920
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:881
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:882
 #, elixir-autogen, elixir-format
 msgid "Operations"
 msgstr "Operations"
 
-#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:125
+#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:140
 #: lib/phoenix_kit_manufacturing/web/components/files_card.ex:93
 #: lib/phoenix_kit_manufacturing/web/components/files_card.ex:227
 #: lib/phoenix_kit_manufacturing/web/machine_type_template_live.ex:471
@@ -500,12 +500,12 @@ msgstr ""
 
 #: lib/phoenix_kit_manufacturing/column_config/machines.ex:186
 #: lib/phoenix_kit_manufacturing/web/machine_form_live.ex:608
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:1141
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:1142
 #, elixir-autogen, elixir-format
 msgid "Repair"
 msgstr ""
 
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:672
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:673
 #, elixir-autogen, elixir-format
 msgid "Reset"
 msgstr ""
@@ -520,12 +520,12 @@ msgstr "Saved but failed to update operation assignments."
 msgid "Search..."
 msgstr ""
 
-#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:75
+#: lib/phoenix_kit_manufacturing/web/components/column_modal.ex:90
 #, elixir-autogen, elixir-format
 msgid "Selected"
 msgstr "Selected"
 
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:697
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:698
 #, elixir-autogen, elixir-format
 msgid "Sort by:"
 msgstr ""
@@ -591,7 +591,7 @@ msgstr "Machine Type Template"
 msgid " or drag & drop"
 msgstr ""
 
-#: lib/phoenix_kit_manufacturing/web/machines_live.ex:665
+#: lib/phoenix_kit_manufacturing/web/machines_live.ex:666
 #, elixir-autogen, elixir-format
 msgid "%{count} filter active"
 msgid_plural "%{count} filters active"

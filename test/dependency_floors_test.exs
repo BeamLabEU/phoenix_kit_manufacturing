@@ -67,12 +67,13 @@ defmodule PhoenixKitManufacturing.DependencyFloorsTest do
     refute_floor_below(:phoenix_kit_entities, "0.2.6")
   end
 
-  test "the core pin excludes core 1.x and admits core 3.x from 3.14.1" do
+  test "the core pin excludes core 1.x and admits core 3.x from 3.15.0" do
     req = requirement(:phoenix_kit)
 
     refute Version.match?("1.7.236", req)
-    refute Version.match?("3.12.9", req)
-    assert Version.match?("3.14.1", req)
+    # 3.14.1 has no PhoenixKit.Migrations.ModuleChain.
+    refute Version.match?("3.14.1", req)
+    assert Version.match?("3.15.0", req)
     refute Version.match?("4.0.0", req)
   end
 

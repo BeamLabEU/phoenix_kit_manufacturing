@@ -86,6 +86,46 @@ defmodule PhoenixKitManufacturing.Web.Components.ColumnModalTest do
     assert html =~ "No columns selected"
   end
 
+  describe "close guard" do
+    defp unsaved(overrides) do
+      (&ColumnModal.column_modal/1)
+      |> render_component(base_assigns(overrides))
+      |> LazyHTML.from_fragment()
+      |> LazyHTML.query("dialog")
+      |> LazyHTML.attribute("data-unsaved")
+    end
+
+    test "an untouched draft closes freely" do
+      assert unsaved(%{}) == []
+      assert unsaved(%{temp_selected: ["name", "code"], temp_active_filters: []}) == []
+    end
+
+    test "a filter toggled off and on again is no change" do
+      assert unsaved(%{
+               active_filters: ["name", "code"],
+               temp_active_filters: ["code", "name"]
+             }) == []
+    end
+
+    test "an added, removed, reordered or filter-toggled column is unsaved" do
+      assert unsaved(%{temp_selected: ["name", "code", "model"]}) == ["true"]
+      assert unsaved(%{temp_selected: ["name"]}) == ["true"]
+      assert unsaved(%{temp_selected: ["code", "name"]}) == ["true"]
+      assert unsaved(%{temp_active_filters: ["name"]}) == ["true"]
+    end
+  end
+
+  test "Apply sits outside the scrolling form and still submits it" do
+    html = render_component(&ColumnModal.column_modal/1, base_assigns(%{id: "cols"}))
+    doc = LazyHTML.from_fragment(html)
+
+    assert [_] = doc |> LazyHTML.query("form#cols-form") |> Enum.to_list()
+
+    assert doc
+           |> LazyHTML.query(".modal-action button[type=submit]")
+           |> LazyHTML.attribute("form") == ["cols-form"]
+  end
+
   test "add/remove/reorder wiring is present on rendered rows" do
     html = render_component(&ColumnModal.column_modal/1, base_assigns(%{selected: ["name"]}))
 

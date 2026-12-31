@@ -84,7 +84,42 @@ defmodule PhoenixKitManufacturing.Web.MachinesLiveTest do
     end
   end
 
+  describe "search box" do
+    test "typing filters, and the clear button empties the search", %{conn: conn} do
+      {:ok, _} = Machines.create_machine(%{name: "Alpha Laser"})
+      {:ok, _} = Machines.create_machine(%{name: "Beta Mill"})
+
+      conn = put_test_scope(conn, fake_scope())
+      {:ok, view, _html} = live(conn, "/en/admin/manufacturing/machines")
+
+      refute has_element?(view, "#machines-search button")
+
+      view |> element("#machines-search input[name=search]") |> render_change(%{search: "alpha"})
+      refute render(view) =~ "Beta Mill"
+
+      view |> element("#machines-search button") |> render_click()
+      assert render(view) =~ "Beta Mill"
+    end
+  end
+
   describe "sort" do
+    test "clicking a column header sorts by it, and again flips the direction", %{conn: conn} do
+      conn = put_test_scope(conn, fake_scope())
+      {:ok, view, _html} = live(conn, "/en/admin/manufacturing/machines")
+
+      assert has_element?(view, "th[aria-sort=ascending] button[phx-value-by=name]")
+
+      view |> element("th button[phx-value-by=code]") |> render_click()
+      assert has_element?(view, "th[aria-sort=ascending] button[phx-value-by=code]")
+      assert has_element?(view, "th[aria-sort=none] button[phx-value-by=name]")
+
+      view |> element("th button[phx-value-by=code]") |> render_click()
+      assert has_element?(view, "th[aria-sort=descending] button[phx-value-by=code]")
+
+      # "types" is the one column that does not sort.
+      refute has_element?(view, "th button[phx-value-by=types]")
+    end
+
     test "flipping sort direction reverses the list order", %{conn: conn} do
       {:ok, _} = Machines.create_machine(%{name: "Alpha"})
       {:ok, _} = Machines.create_machine(%{name: "Zeta"})

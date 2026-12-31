@@ -96,7 +96,7 @@ lib/phoenix_kit_manufacturing/
 - **`enabled?/0`** rescues *and* `catch :exit`s, returning `false` — the DB
   may be unavailable.
 - **Activity logging** is fire-and-forget: `PhoenixKit.Activity.log/1` is
-  called directly (the 3.14.1 core floor guarantees the module — no
+  called directly (the 3.15.0 core floor guarantees the module — no
   `Code.ensure_loaded?` guard), and both core's `log/1` and this module's
   `maybe_log_activity/5` rescue internally, so a host that hasn't run core's
   activity migration never crashes. Changeset-error metadata records field
@@ -129,7 +129,7 @@ belong to this module's own versioned chain,
 `mix phoenix_kit.update` discovers and drives the same way it drives core's
 own chain. Core 2.x built them in its `V144` (parent
 [phoenix_kit](https://github.com/BeamLabEU/phoenix_kit) project); since core
-3.0, which this module's `>= 3.14.1` floor requires, `V144` only moves core's
+3.0, which this module's `>= 3.15.0` floor requires, `V144` only moves core's
 version marker and core never touches a module's table
 (`PhoenixKit.Migrations.ModuleOwnedTables`). So V1 does two jobs: on a fresh
 install it **creates** all 3 tables in full, and on an install core 2.x
@@ -137,6 +137,9 @@ built it is a pure **adoption** (Phase 0) that changes nothing except
 stamping a `pkm_schema:1` marker (a `COMMENT ON TABLE`) on the anchor table,
 `phoenix_kit_machines` — every `CREATE TABLE`/pkey/index/FK statement is
 `IF NOT EXISTS`/DO-guarded, so there it is a no-op.
+The installed version is read through core's
+`PhoenixKit.Migrations.ModuleChain`, which raises when the catalog cannot be
+read: never rescue that into `0`, which means "not installed".
 `down/1` never drops any of the 3 tables, for any target — see
 `PhoenixKitManufacturing.Migrations`' moduledoc for the full ownership
 writeup, including why `machine_type_uuid`/`operation_uuid` deliberately
@@ -221,11 +224,8 @@ host's JS and never renders.
 
 - No inline event handlers (`onclick=`, `onerror=` …): no nonce covers an
   attribute. Use a `phx-` binding or a (colocated) hook.
-- A new inline `<style>` / `<script>` carries the page's nonce. Core's
-  `PhoenixKitWeb.CSP.nonce/1` is newer than this module's core floor, so read
-  it through a feature-detecting helper (`Code.ensure_loaded?/1` +
-  `function_exported?/3` + `apply/3`, answering `nil` on an older core;
-  reference: `PhoenixKitComments.Web.CSP`). Never raise the core floor for it.
+- A new inline `<style>` / `<script>` carries the page's nonce: call core's
+  `PhoenixKitWeb.CSP.nonce/1` directly, the core floor guarantees it.
 - `test/csp_inline_tags_test.exs` enforces it, including inline `style`
   attributes (`style="…"` and `style={…}`), which `style-src` without
   `'unsafe-inline'` blocks like an inline tag.

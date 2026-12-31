@@ -10,9 +10,6 @@ defmodule PhoenixKitManufacturing.MigrationsVersionTest do
   alias PhoenixKitManufacturing.Migrations, as: Chain
   alias PhoenixKitManufacturing.Test.Repo, as: VersionRepo
 
-  @moduletag :integration
-  @moduletag :needs_unreleased_core
-
   @prefix "pk_mc_version_test"
   @table "phoenix_kit_machines"
 
@@ -51,6 +48,22 @@ defmodule PhoenixKitManufacturing.MigrationsVersionTest do
 
   test "the test database's own install reads the current version" do
     assert Chain.migrated_version_runtime() == Chain.current_version()
+  end
+
+  defmodule BrokenRepo do
+    def query(_sql, _params, _opts), do: {:error, %DBConnection.ConnectionError{message: "down"}}
+  end
+
+  # 0 means "not installed", and the update task answers it with a migration
+  # that runs the chain from V1.
+  test "an unreadable catalog raises instead of reading 0" do
+    repo = Application.fetch_env!(:phoenix_kit, :repo)
+    on_exit(fn -> Application.put_env(:phoenix_kit, :repo, repo) end)
+    Application.put_env(:phoenix_kit, :repo, BrokenRepo)
+
+    assert_raise PhoenixKit.Migrations.ModuleChain.UnreadableError, fn ->
+      Chain.migrated_version_runtime()
+    end
   end
 
   test "an invalid prefix raises instead of reading 0" do
