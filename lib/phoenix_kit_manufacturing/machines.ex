@@ -42,6 +42,7 @@ defmodule PhoenixKitManufacturing.Machines do
   require Logger
 
   alias PhoenixKit.Utils.Multilang
+  alias PhoenixKit.Utils.Values
   alias PhoenixKitLocations.{Locations, Spaces}
   alias PhoenixKitManufacturing.EntitiesRegistry
 
@@ -524,13 +525,13 @@ defmodule PhoenixKitManufacturing.Machines do
 
     space_label(machine.space_uuid, locale) ||
       location_name(machine.location_uuid, locale) ||
-      blank_to_nil(machine.location_note)
+      Values.blank_to_nil(machine.location_note)
   end
 
   defp space_label(space_uuid, locale) when is_binary(space_uuid) and space_uuid != "" do
     space_uuid
     |> Spaces.full_path(locale: locale)
-    |> blank_to_nil()
+    |> Values.blank_to_nil()
   rescue
     _ -> nil
   end
@@ -549,16 +550,12 @@ defmodule PhoenixKitManufacturing.Machines do
 
   defp location_name(_location_uuid, _locale), do: nil
 
-  defp translated_location_name(%{name: name}, nil), do: blank_to_nil(name)
+  defp translated_location_name(%{name: name}, nil), do: Values.blank_to_nil(name)
 
   defp translated_location_name(%{data: data, name: name}, locale) do
     translation = Multilang.get_language_data(data, locale)
-    blank_to_nil(Map.get(translation, "_name") || Map.get(translation, "name") || name)
+    Values.blank_to_nil(Map.get(translation, "_name") || Map.get(translation, "name") || name)
   end
-
-  defp blank_to_nil(nil), do: nil
-  defp blank_to_nil(""), do: nil
-  defp blank_to_nil(value), do: value
 
   @doc """
   Merges the `field_template` rows of every published machine type in

@@ -94,6 +94,7 @@ defmodule PhoenixKitManufacturing.Web.MachinesLive do
   import PhoenixKitWeb.Components.Core.Modal, only: [confirm_modal: 1]
   import PhoenixKitWeb.Components.Core.TableDefault
   import PhoenixKitWeb.Components.Core.TableRowMenu
+  import PhoenixKitWeb.Components.Core.EmptyState, only: [empty_state: 1]
 
   alias PhoenixKit.Modules.Storage
   alias PhoenixKit.Modules.Storage.URLSigner
@@ -649,19 +650,12 @@ defmodule PhoenixKitManufacturing.Web.MachinesLive do
             <:toolbar_title>
               <div class="flex flex-col gap-2 min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
-                  <form id="machines-search" phx-change="search" class="contents">
-                    <label class="input input-sm w-full sm:w-64">
-                      <.icon name="hero-magnifying-glass" class="h-4 w-4 opacity-50" />
-                      <input
-                        type="search"
-                        name="search"
-                        value={@search}
-                        placeholder={gettext("Search...")}
-                        class="grow"
-                        phx-debounce="300"
-                      />
-                    </label>
-                  </form>
+                  <.search_toolbar
+                    id="machines-search"
+                    value={@search}
+                    placeholder={gettext("Search...")}
+                    class="w-full sm:w-64"
+                  />
 
                   <div
                     :if={@active_filters != []}
@@ -702,15 +696,17 @@ defmodule PhoenixKitManufacturing.Web.MachinesLive do
 
               <span class="text-sm text-base-content/70 whitespace-nowrap">{gettext("Sort by:")}</span>
               <form id="machines-sort" phx-change="set_sort" class="join">
-                <select name="sort_by" class="select select-sm join-item">
-                  <option
-                    :for={meta <- sortable_visible(@selected_columns)}
-                    value={meta.id}
-                    selected={@sort_by == meta.id}
-                  >
-                    {meta.label.()}
-                  </option>
-                </select>
+                <label class="select select-sm join-item">
+                  <select name="sort_by">
+                    <option
+                      :for={meta <- sortable_visible(@selected_columns)}
+                      value={meta.id}
+                      selected={@sort_by == meta.id}
+                    >
+                      {meta.label.()}
+                    </option>
+                  </select>
+                </label>
                 <button
                   type="button"
                   phx-click="flip_sort_dir"
@@ -768,18 +764,19 @@ defmodule PhoenixKitManufacturing.Web.MachinesLive do
               <.table_default_row hover={false}>
                 <% meta_map = MachineColumnConfig.column_metadata_map() %>
                 <%= for col <- @selected_columns, meta = Map.get(meta_map, col), meta do %>
-                  <.table_default_header_cell class={if meta.align == :right, do: "text-right"}>
-                    <%= if meta.sortable? do %>
-                      <.sort_header
-                        by={meta.id}
-                        label={meta.label.()}
-                        sort_by={@sort_by}
-                        sort_dir={@sort_dir}
-                        align={meta.align}
-                      />
-                    <% else %>
-                      {meta.label.()}
-                    <% end %>
+                  <.sort_header_cell
+                    :if={meta.sortable?}
+                    field={meta.id}
+                    sort={%{by: @sort_by, dir: @sort_dir}}
+                    align={meta.align}
+                  >
+                    {meta.label.()}
+                  </.sort_header_cell>
+                  <.table_default_header_cell
+                    :if={!meta.sortable?}
+                    class={if meta.align == :right, do: "text-right"}
+                  >
+                    {meta.label.()}
                   </.table_default_header_cell>
                 <% end %>
                 <.table_default_header_cell class="text-right whitespace-nowrap">
@@ -791,12 +788,12 @@ defmodule PhoenixKitManufacturing.Web.MachinesLive do
             <.table_default_body>
               <%= if @machines == [] do %>
                 <.table_default_row hover={false}>
-                  <.table_default_cell
-                    colspan={length(@selected_columns) + 1}
-                    class="text-center py-10 text-base-content/50"
-                  >
-                    <.icon name="hero-cog-6-tooth" class="h-10 w-10 mx-auto mb-2 opacity-50" />
-                    <div class="text-sm font-medium">{gettext("No machines yet.")}</div>
+                  <.table_default_cell colspan={length(@selected_columns) + 1}>
+                    <.empty_state
+                      icon="hero-cog-6-tooth"
+                      title={gettext("No machines yet.")}
+                      class="py-10"
+                    />
                   </.table_default_cell>
                 </.table_default_row>
               <% end %>
@@ -894,35 +891,6 @@ defmodule PhoenixKitManufacturing.Web.MachinesLive do
     """
   end
 
-  attr(:by, :string, required: true)
-  attr(:label, :string, required: true)
-  attr(:sort_by, :string, required: true)
-  attr(:sort_dir, :atom, required: true)
-  attr(:align, :atom, default: :left)
-
-  defp sort_header(assigns) do
-    assigns = assign(assigns, :active?, assigns.sort_by == assigns.by)
-
-    ~H"""
-    <button
-      type="button"
-      phx-click="toggle_sort"
-      phx-value-by={@by}
-      class={[
-        "inline-flex items-center gap-1 cursor-pointer select-none",
-        @align == :right && "justify-end w-full"
-      ]}
-    >
-      <span>{@label}</span>
-      <.icon
-        :if={@active?}
-        name={if @sort_dir == :asc, do: "hero-chevron-up-mini", else: "hero-chevron-down-mini"}
-        class="w-3.5 h-3.5"
-      />
-    </button>
-    """
-  end
-
   # Plain (non-chip) per-column filter input, dispatched on `filter_type`.
   # Functionally equivalent to PhoenixKitWarehouse's
   # `FilterChips.input_for_type/1` (same event contract: a
@@ -960,16 +928,18 @@ defmodule PhoenixKitManufacturing.Web.MachinesLive do
     ~H"""
     <form id={"machines-filter-#{@meta.id}"} phx-change="set_filter_value" class="contents">
       <input type="hidden" name="column_id" value={@meta.id} />
-      <select name="value" class="select select-xs">
-        <option value="" selected={@value in [nil, ""]}>{gettext("Any")}</option>
-        <option
-          :for={{val, label} <- @options}
-          value={val}
-          selected={to_string(@value) == to_string(val)}
-        >
-          {label}
-        </option>
-      </select>
+      <label class="select select-xs">
+        <select name="value">
+          <option value="" selected={@value in [nil, ""]}>{gettext("Any")}</option>
+          <option
+            :for={{val, label} <- @options}
+            value={val}
+            selected={to_string(@value) == to_string(val)}
+          >
+            {label}
+          </option>
+        </select>
+      </label>
     </form>
     """
   end

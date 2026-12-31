@@ -30,6 +30,7 @@ defmodule PhoenixKitManufacturing.Web.Components.ColumnModal do
   use Gettext, backend: PhoenixKitManufacturing.Gettext
 
   import PhoenixKitWeb.Components.Core.Icon, only: [icon: 1]
+  import PhoenixKitWeb.Components.Core.Modal, only: [modal: 1]
 
   alias PhoenixKitWeb.Components.Core.DraggableList
 
@@ -55,9 +56,8 @@ defmodule PhoenixKitManufacturing.Web.Components.ColumnModal do
       |> assign(:current_filters, current_filters)
 
     ~H"""
-    <div :if={@show} class="modal modal-open" id={@id}>
-      <div class="modal-box max-w-5xl max-h-[90vh] overflow-hidden">
-        <h3 class="font-bold text-xl mb-4">{dgettext("default", "Customize columns")}</h3>
+    <.modal id={@id} show={@show} on_close="hide_column_modal" max_width="5xl" max_height="80vh">
+        <:title>{dgettext("default", "Customize columns")}</:title>
         <p class="text-base-content/70 mb-6">
           {dgettext(
             "default",
@@ -187,9 +187,7 @@ defmodule PhoenixKitManufacturing.Web.Components.ColumnModal do
             </button>
           </div>
         </form>
-      </div>
-      <div class="modal-backdrop" phx-click="hide_column_modal"></div>
-    </div>
+    </.modal>
     """
   end
 end
