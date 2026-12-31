@@ -147,6 +147,7 @@ defmodule PhoenixKitManufacturing.Web.MachineFormLive do
   import PhoenixKitManufacturing.Web.Components.FilesCard, only: [files_card_body: 1]
 
   alias PhoenixKit.Utils.Number
+  alias PhoenixKit.Utils.Values
   alias PhoenixKitLocations.Web.Components.PlacePicker
   alias PhoenixKitManufacturing.{Attachments, Comments, EntitiesRegistry, Errors, Machines, Paths}
   alias PhoenixKitManufacturing.Schemas.Machine
@@ -1119,7 +1120,7 @@ defmodule PhoenixKitManufacturing.Web.MachineFormLive do
   end
 
   defp operation_label(%{name: name, unit: unit, base_time_norm_seconds: base}) do
-    hint = Enum.reject([blank_to_nil(unit), operation_base_hint(base)], &is_nil/1)
+    hint = Enum.reject([Values.blank_to_nil(unit), operation_base_hint(base)], &is_nil/1)
     if hint == [], do: name, else: "#{name} (#{Enum.join(hint, " · ")})"
   end
 
@@ -1131,8 +1132,4 @@ defmodule PhoenixKitManufacturing.Web.MachineFormLive do
 
   defp operation_override_placeholder(%{base_time_norm_seconds: seconds}),
     do: gettext("Base: %{seconds}s", seconds: seconds)
-
-  defp blank_to_nil(nil), do: nil
-  defp blank_to_nil(""), do: nil
-  defp blank_to_nil(value), do: value
 end
