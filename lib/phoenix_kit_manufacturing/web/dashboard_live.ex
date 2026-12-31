@@ -75,32 +75,34 @@ defmodule PhoenixKitManufacturing.Web.DashboardLive do
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <.link navigate={Paths.machines()} class="stat bg-base-100 rounded-box shadow hover:bg-base-200 transition-colors">
-          <div class="stat-figure text-primary">
-            <.icon name="hero-cog-6-tooth" class="w-8 h-8" />
-          </div>
-          <div class="stat-title">{gettext("Machines")}</div>
-          <div class="stat-value">{display(@machine_count)}</div>
-          <div class="stat-desc">{gettext("In the reference book")}</div>
-        </.link>
+        <.stat_card
+          variant="plain"
+          navigate={Paths.machines()}
+          title={gettext("Machines")}
+          value={display(@machine_count)}
+          subtitle={gettext("In the reference book")}
+        >
+          <:icon><.icon name="hero-cog-6-tooth" class="w-4 h-4" /></:icon>
+        </.stat_card>
 
-        <.link navigate={Paths.types()} class="stat bg-base-100 rounded-box shadow hover:bg-base-200 transition-colors">
-          <div class="stat-figure text-secondary">
-            <.icon name="hero-tag" class="w-8 h-8" />
-          </div>
-          <div class="stat-title">{gettext("Machine Types")}</div>
-          <div class="stat-value">{display(@type_count)}</div>
-          <div class="stat-desc">{gettext("Categories")}</div>
-        </.link>
+        <.stat_card
+          variant="plain"
+          navigate={Paths.types()}
+          title={gettext("Machine Types")}
+          value={display(@type_count)}
+          subtitle={gettext("Categories")}
+        >
+          <:icon><.icon name="hero-tag" class="w-4 h-4" /></:icon>
+        </.stat_card>
 
-        <div class="stat bg-base-100 rounded-box shadow">
-          <div class="stat-figure text-base-content/40">
-            <.icon name="hero-clipboard-document-list" class="w-8 h-8" />
-          </div>
-          <div class="stat-title">{gettext("Production Orders")}</div>
-          <div class="stat-value text-base-content/40">0</div>
-          <div class="stat-desc">{gettext("Coming soon")}</div>
-        </div>
+        <.stat_card
+          variant="plain"
+          title={gettext("Production Orders")}
+          value="0"
+          subtitle={gettext("Coming soon")}
+        >
+          <:icon><.icon name="hero-clipboard-document-list" class="w-4 h-4" /></:icon>
+        </.stat_card>
       </div>
     </div>
     """
