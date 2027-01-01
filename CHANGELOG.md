@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.7.0 - 2027-01-01
+
+No migration.
+
+### Changed
+
+- **Requires `phoenix_kit >= 3.15.0 and < 4.0.0`** (was `>= 3.5.0`). Update core together with this release (`mix deps.update phoenix_kit`); a host on an older core stays on the previous version.
+- The machines table, its search and column window, the dashboard counters and the empty state are core's components (#19). The column window keeps its buttons in view while the columns scroll, and asks before an unsaved choice is thrown away.
+- JSON goes through Elixir's built-in `JSON` instead of Jason.
+
+### Fixed
+
+- **`mix phoenix_kit.update` no longer takes an unreadable database for a missing installation.** The migration version is read through core's `ModuleChain`, which raises when it cannot read it. A failed read used to count as "not installed", which could produce a migration whose rollback drops the module's tables. (#19)
+
 ## 0.6.0 - 2026-12-05
 
 ### Changed
